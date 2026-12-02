@@ -1,13 +1,45 @@
-import '@mantine/core/styles.css';
+// import '@mantine/core/styles.css';
+
+// import { MantineProvider } from '@mantine/core';
+// import { Router } from './Router';
+// import { theme } from './theme';
+
+// export default function App() {
+//   return (
+//     <MantineProvider theme={theme}>
+//       <Router />
+//     </MantineProvider>
+//   );
+// }
+
 
 import { MantineProvider } from '@mantine/core';
-import { Router } from './Router';
+import '@mantine/core/styles.css';
 import { theme } from './theme';
+import { Header } from './components/Header/Header';
+import { HeroSection } from './components/HeroSection/HeroSection';
+import { FeaturesSection } from './components/FeaturesSection/FeaturesSection';
+import { PortfolioSection } from './components/PortfolioSection/PortfolioSection';
+import { Footer } from './components/Footer/Footer';
+import { ReviewsSection } from './components/ReviewsSection/ReviewsSection';
+import { CalculatorSection } from './components/CalculatorSection/CalculatorSection';
+import { CookieBanner } from './components/CookieBanner/CookieBanner';
+import { DiscountBanner } from './components/DiscountBanner/DiscountBanner';
 
 export default function App() {
   return (
     <MantineProvider theme={theme}>
-      <Router />
+      <DiscountBanner />
+      <Header />
+      <main>
+        <HeroSection />
+        <FeaturesSection />
+        <PortfolioSection />
+        <ReviewsSection />
+        <CalculatorSection/>
+      </main>
+      <Footer />
+       <CookieBanner />
     </MantineProvider>
   );
 }
