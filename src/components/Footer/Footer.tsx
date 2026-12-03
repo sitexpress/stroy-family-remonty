@@ -10,22 +10,38 @@ export function Footer() {
     e.currentTarget.style.color = '#c34a36';
   };
   const handleMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
-    e.currentTarget.style.color = '#868e96'; // Возврат к dimmed
+    e.currentTarget.style.color = '#fff'; // Возврат к белому цвету
+  };
+
+  // Стили для логотипа (Белый текст, белая обводка, черный фон под ним для контраста)
+  const logoStyle = {
+    fontWeight: 900,
+    fontSize: '1.25rem',
+    letterSpacing: '-0.5px',
+    textTransform: 'uppercase' as const,
+    display: 'inline-block',
+    color: '#fff',
+    backgroundColor: '#242424', // Черная плашка
+    border: '2px solid #fff', // Белая обводка
+    padding: '2px 10px',
+    borderRadius: '4px',
   };
 
   return (
-    <div style={{ backgroundColor: '#f8f9fa', paddingTop: '40px', paddingBottom: '40px' }}>
+    <div style={{ backgroundColor: '#242424', paddingTop: '40px', paddingBottom: '40px' }}>
       <Container size="xl">
         <Group justify="space-between" mb="xl">
-          {/* Логотип перекрашен в акцентный цвет */}
-          <Text fw={900} size="xl" c="#ff8066">
+          
+          {/* Белый стилизованный логотип */}
+          <Text style={logoStyle}>
             Stroy Family
           </Text>
+
           <Group gap="lg">
             <Anchor 
               href="#" 
               onClick={handleDisabledClick} 
-              c="dimmed" 
+              c="white" // Белый цвет
               size="sm" 
               style={{ cursor: 'not-allowed', transition: 'color 0.2s' }}
               onMouseEnter={handleMouseEnter}
@@ -36,7 +52,7 @@ export function Footer() {
             <Anchor 
               href="#" 
               onClick={handleDisabledClick} 
-              c="dimmed" 
+              c="white" // Белый цвет
               size="sm" 
               style={{ cursor: 'not-allowed', transition: 'color 0.2s' }}
               onMouseEnter={handleMouseEnter}
@@ -46,8 +62,12 @@ export function Footer() {
             </Anchor>
           </Group>
         </Group>
-        <Divider mb="xl" />
-        <Text c="dimmed" size="sm" ta="center">
+
+        {/* Белая разделительная полоса */}
+        <Divider mb="xl" style={{ borderColor: '#fff', opacity: 0.3 }} />
+        
+        {/* Белый текст копирайта */}
+        <Text c="white" size="sm" ta="center">
           © {new Date().getFullYear()} Stroy Family. Дизайнерский ремонт квартир под ключ.
         </Text>
       </Container>
