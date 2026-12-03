@@ -200,7 +200,7 @@ export function HeroSection() {
       />
 
       <Container size="xl" h="55vh" style={{ position: 'relative', zIndex: 2 }}>
-        <Grid gutter={50} align="center" h="100%">
+        <Grid align="center" h="100%">
           <Grid.Col span={{ base: 12, md: 6 }}>
             <Title order={1} size="2.5rem" lh={1.1} mb="md" c="white" style={{ textTransform: 'uppercase' }}>
               Дизайнерский ремонт квартир под ключ
