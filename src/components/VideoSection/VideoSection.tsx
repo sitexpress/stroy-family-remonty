@@ -346,7 +346,7 @@ const locationPins = [
 
 export function VideoSection() {
   return (
-    <Box pt={{ base: 460, md: 80 }} pb={{ base: 0, md: 80}} style={{ overflow: 'hidden', position: 'relative' }}>
+    <Box pt={{ base: 460, md: 80 }} pb={{ base: 0, md: 80}} style={{ overflow: 'hidden', position: 'relative', background: '#242424' }}>
       {/* Фоновая надпись */}
       <Box visibleFrom="lg">
         <Text

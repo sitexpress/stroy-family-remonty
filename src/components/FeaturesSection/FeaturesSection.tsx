@@ -74,7 +74,7 @@ const features = [
 export function FeaturesSection() {
   return (
     // py={{ base: 100, md: 0 }} задает 100px для мобильных и 0 для десктопа
-    <Container size="xl" pt={{ base: 40, md: 80 }} pb={{ base: 40, md: 80 }}>
+    <Container size="xl" pt={{ base: 40, md: 80 }} pb={{ base: 40, md: 80 }} style={{background: '#242424' }}>
       <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing="xl">
         {features.map((feature) => (
           <Paper
