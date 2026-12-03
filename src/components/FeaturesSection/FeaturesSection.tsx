@@ -73,50 +73,56 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    // py={{ base: 100, md: 0 }} задает 100px для мобильных и 0 для десктопа
-    <Container size="xl" pt={{ base: 40, md: 80 }} pb={{ base: 40, md: 80 }} style={{background: '#242424' }}>
-      <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing="xl">
-        {features.map((feature) => (
-          <Paper
-            key={feature.title}
-            p="xl"
-            radius="md"
-            withBorder
-            style={{
-              transition: 'all 0.2s ease',
-              cursor: 'default',
-            }}
-            styles={{
-              root: {
-                '&:hover': {
-                  borderColor: '#ff8066',
-                  boxShadow: '0 4px 12px rgba(255, 128, 102, 0.15)',
-                  transform: 'translateY(-2px)',
-                },
-              },
-            }}
-          >
-            <ThemeIcon
-              size={48}
+    <div style={{ background: '#242424' }}>
+      <Container
+        size="xl"
+        pt={{ base: 40, md: 80 }}
+        pb={{ base: 40, md: 80 }}
+        style={{ background: '#242424' }}
+      >
+        <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing="xl">
+          {features.map((feature) => (
+            <Paper
+              key={feature.title}
+              p="xl"
               radius="md"
-              variant="light"
+              withBorder
               style={{
-                backgroundColor: 'rgba(255, 128, 102, 0.1)',
-                color: '#ff8066',
+                transition: 'all 0.2s ease',
+                cursor: 'default',
               }}
-              mb="md"
+              styles={{
+                root: {
+                  '&:hover': {
+                    borderColor: '#ff8066',
+                    boxShadow: '0 4px 12px rgba(255, 128, 102, 0.15)',
+                    transform: 'translateY(-2px)',
+                  },
+                },
+              }}
             >
-              <feature.icon size={28} />
-            </ThemeIcon>
-            <Title order={3} size="h5" mb={4}>
-              {feature.title}
-            </Title>
-            <Text size="sm" c="dimmed">
-              {feature.desc}
-            </Text>
-          </Paper>
-        ))}
-      </SimpleGrid>
-    </Container>
+              <ThemeIcon
+                size={48}
+                radius="md"
+                variant="light"
+                style={{
+                  backgroundColor: 'rgba(255, 128, 102, 0.1)',
+                  color: '#ff8066',
+                }}
+                mb="md"
+              >
+                <feature.icon size={28} />
+              </ThemeIcon>
+              <Title order={3} size="h5" mb={4}>
+                {feature.title}
+              </Title>
+              <Text size="sm" c="dimmed">
+                {feature.desc}
+              </Text>
+            </Paper>
+          ))}
+        </SimpleGrid>
+      </Container>
+    </div>
   )
 }

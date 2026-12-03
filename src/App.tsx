@@ -30,7 +30,7 @@ import { VideoSection } from './components/VideoSection/VideoSection';
 export default function App() {
   return (
     <MantineProvider theme={theme}>
-      <DiscountBanner />
+      {/* <DiscountBanner /> */}
       <Header />
       <main>
         <HeroSection />
@@ -41,7 +41,7 @@ export default function App() {
         <ReviewsSection />
       </main>
       <Footer />
-       <CookieBanner />
+       {/* <CookieBanner /> */}
     </MantineProvider>
   );
 }
