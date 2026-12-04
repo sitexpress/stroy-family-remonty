@@ -346,9 +346,13 @@ const locationPins = [
 
 export function VideoSection() {
   return (
-    <Box pt={{ base: 360, md: 80 }} pb={{ base: 0, md: 80}} style={{ overflow: 'hidden', position: 'relative', background: '#242424' }}>
+    <Box
+      pt={{ base: 80, md: 80 }}
+      pb={{ base: 0, md: 80 }}
+      style={{ overflow: 'hidden', position: 'relative', background: '#242424' }}
+    >
       {/* Фоновая надпись */}
-      <Box visibleFrom="lg">
+      <Box visibleFrom="md">
         <Text
           style={{
             position: 'absolute',
@@ -362,6 +366,26 @@ export function VideoSection() {
             userSelect: 'none',
             pointerEvents: 'none',
             rotate: '90deg',
+          }}
+        >
+          StroyFamily
+        </Text>
+      </Box>
+      <Box hiddenFrom="md">
+        <Text
+          style={{
+            position: 'absolute',
+            top: '-3vh',
+            left: '4vw',
+            fontSize: '7vh',
+            fontWeight: 900,
+            color: 'rgba(244, 244, 244, 0.1)',
+            zIndex: 0,
+            lineHeight: 1,
+            userSelect: 'none',
+            pointerEvents: 'none',
+            rotate: '0deg',
+            
           }}
         >
           StroyFamily
@@ -457,7 +481,7 @@ export function VideoSection() {
                 {locationPins.map((pin, index) => (
                   <ThemeIcon
                     key={index}
-                    size={24}
+                    // size={24}
                     radius="xl"
                     variant="filled"
                     style={{

@@ -80,7 +80,7 @@ export function PortfolioSection() {
                   <Badge
                     variant="light"
                     style={{
-                      backgroundColor: 'rgba(255, 128, 102, 0.15)',
+                      backgroundColor: '#ff8066',
                       color: '#fff',
                     }}
                   >
@@ -92,14 +92,12 @@ export function PortfolioSection() {
                 </Text>
                 <Button
                   c="white"
-                  color="rgba(255, 128, 102)"
-                  variant="light"
+                  color="#ff8066"
+                  // variant="light"
                   fullWidth
                   mt="md"
                   radius="md"
-                  style={{
-                    color: '#fff',
-                  }}
+     
                 >
                   Подробнее
                 </Button>

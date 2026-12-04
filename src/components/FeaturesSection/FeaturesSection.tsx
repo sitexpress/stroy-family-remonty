@@ -102,7 +102,7 @@ export function FeaturesSection() {
               }}
             >
               <ThemeIcon
-                size={48}
+                // size={48}
                 radius="md"
                 variant="light"
                 style={{
