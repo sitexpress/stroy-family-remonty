@@ -17,8 +17,6 @@ import { MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
 import './index.css'
 import { theme } from './theme';
-import { Header } from './components/Header/Header';
-import { HeroSection } from './components/HeroSection/HeroSection';
 import { FeaturesSection } from './components/FeaturesSection/FeaturesSection';
 import { PortfolioSection } from './components/PortfolioSection/PortfolioSection';
 import { Footer } from './components/Footer/Footer';
@@ -27,6 +25,8 @@ import { CalculatorSection } from './components/CalculatorSection/CalculatorSect
 import { CookieBanner } from './components/CookieBanner/CookieBanner';
 import { DiscountBanner } from './components/DiscountBanner/DiscountBanner';
 import { VideoSection } from './components/VideoSection/VideoSection';
+import HeroSection from './components/HeroSection/HeroSection';
+import Header from './components/Header/Header';
 
 export default function App() {
   return (
