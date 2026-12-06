@@ -15,6 +15,7 @@
 
 import { MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
+import './index.css'
 import { theme } from './theme';
 import { Header } from './components/Header/Header';
 import { HeroSection } from './components/HeroSection/HeroSection';

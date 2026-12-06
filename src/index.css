@@ -1,0 +1,18 @@
+
+
+
+@media (hover: hover) {
+  .custom-hero-btn:hover {
+    background-color: rgba(255, 128, 102, 0.1) !important;
+    border-color: #ff8066 !important;
+    /* color: #fff !important; */
+  }
+}
+
+
+/* Для неактивного состояния, чтобы сохранить прозрачность */
+.custom-hero-btn:disabled {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: #555 !important;
+}

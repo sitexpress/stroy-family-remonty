@@ -1,7 +1,6 @@
-
 // import { useState } from 'react';
-// import { Group, Anchor, Container, Button, Text, Box, Burger, Drawer, Accordion } from '@mantine/core';
-// import { IconPhone, IconMapPin, IconChevronDown, IconArrowRight } from '@tabler/icons-react';
+// import { Group, Anchor, Container, Button, Text, Box, Burger, Drawer } from '@mantine/core';
+// import { IconMapPin, IconArrowRight } from '@tabler/icons-react';
 
 // const navLinks = [
 //   { label: 'О компании', href: '#' },
@@ -18,7 +17,6 @@
 //   { label: 'Контакты', href: '#' },
 // ];
 
-// // Данные для мобильного меню
 // const mobileMenuItems = [
 //   'Ремонт',
 //   'Дизайн',
@@ -43,6 +41,41 @@
 //     e.preventDefault();
 //   };
 
+//   const handleMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
+//     e.currentTarget.style.color = '#c34a36';
+//   };
+//   const handleMouseLeave = (e: React.MouseEvent<HTMLElement>, defaultColor: string) => {
+//     e.currentTarget.style.color = defaultColor;
+//   };
+
+//   // Стили для логотипа (White / Black)
+//   const logoStyle = {
+//     fontWeight: 900,
+//     fontSize: '1.25rem',
+//     letterSpacing: '-0.5px',
+//     textTransform: 'uppercase' as const,
+//     display: 'inline-block',
+//   };
+
+//   const desktopLogoStyle = {
+//     ...logoStyle,
+//     color: '#000',
+//     border: '2px solid #000',
+//     padding: '2px 10px',
+//     borderRadius: '4px',
+//   };
+
+//   const mobileLogoStyle = {
+//     ...logoStyle,
+//     fontSize: '1rem', // Чуть меньше для мобилок
+//     color: '#fff',
+//     border: '2px solid #fff',
+//     padding: '2px 8px',
+//     borderRadius: '4px',
+//   };
+
+  
+
 //   return (
 //     <>
 //       <div style={{ position: 'sticky', top: 0, zIndex: 100, backgroundColor: '#fff' }}>
@@ -51,12 +84,28 @@
 //           <Container size="xl">
 //             <Group justify="space-between" align="center">
 //               <Group gap="lg">
-//                 <Anchor href="#" c="gray.4" size="sm" onClick={handleDisabledClick} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+//                 <Anchor 
+//                   href="#" 
+//                   c="gray.4" 
+//                   size="sm" 
+//                   onClick={handleDisabledClick} 
+//                   style={{ display: 'flex', alignItems: 'center', gap: '4px', transition: 'color 0.2s' }}
+//                   onMouseEnter={(e) => handleMouseEnter(e)}
+//                   onMouseLeave={(e) => handleMouseLeave(e, '#ced4da')}
+//                 >
 //                   <IconMapPin size={14} /> Сочи
 //                 </Anchor>
 //                 <Group gap="xs">
 //                   <Text size="sm" c="white">+7 (495) 123-45-67</Text>
-//                   <Anchor href="#" c="gray.4" size="xs" onClick={handleDisabledClick} style={{ textDecoration: 'underline' }}>
+//                   <Anchor 
+//                     href="#" 
+//                     c="gray.4" 
+//                     size="xs" 
+//                     onClick={handleDisabledClick} 
+//                     style={{ textDecoration: 'underline', transition: 'color 0.2s' }}
+//                     onMouseEnter={(e) => handleMouseEnter(e)}
+//                     onMouseLeave={(e) => handleMouseLeave(e, '#ced4da')}
+//                   >
 //                     Позвонить
 //                   </Anchor>
 //                 </Group>
@@ -69,7 +118,9 @@
 //                     onClick={handleDisabledClick}
 //                     c="white"
 //                     size="sm"
-//                     style={{ textDecoration: 'underline', textUnderlineOffset: '3px', cursor: 'pointer' }}
+//                     style={{ textDecoration: 'underline', textUnderlineOffset: '3px', cursor: 'pointer', transition: 'color 0.2s' }}
+//                     onMouseEnter={(e) => handleMouseEnter(e)}
+//                     onMouseLeave={(e) => handleMouseLeave(e, '#ffffff')}
 //                   >
 //                     {link.label}
 //                   </Anchor>
@@ -83,9 +134,11 @@
 //         <Box visibleFrom="md" style={{ borderBottom: '1px solid #eee' }}>
 //           <Container size="xl" h={70}>
 //             <Group justify="space-between" h="100%">
-//               <Text fw={900} size="xl" c="#ff8066" style={{ letterSpacing: '-0.5px' }}>
+//               {/* Новый стилизованный логотип для десктопа */}
+//               <Text style={desktopLogoStyle}>
 //                 Stroy Family
 //               </Text>
+              
 //               <Group gap="xl">
 //                 {navLinks.map((link) => (
 //                   <Anchor 
@@ -95,30 +148,32 @@
 //                     c="dimmed" 
 //                     fw={500} 
 //                     style={{ cursor: 'pointer', transition: 'color 0.2s' }}
-//                     // Добавлен ховер для ссылок навигации
-//                     onMouseEnter={(e) => e.currentTarget.style.color = '#c34a36'}
-//                     onMouseLeave={(e) => e.currentTarget.style.color = '#868e96'}
+//                     onMouseEnter={(e) => handleMouseEnter(e)}
+//                     onMouseLeave={(e) => handleMouseLeave(e, '#868e96')}
 //                   >
 //                     {link.label}
 //                   </Anchor>
 //                 ))}
 //               </Group>
               
-//               {/* Кнопка: #ff8066 по умолчанию, #c34a36 при наведении */}
 //               <Button 
-//                 radius="xl"
+//                 variant='outline'
+//                 radius="md"
+//                 c="dimmed"
 //                 style={{ 
-//                   backgroundColor: '#ff8066',
-//                   color: '#fff',
+//                   // backgroundColor: 'transparent',
+//                   color: '#000',
 //                   transition: 'background-color 0.2s ease',
+//                   border: "1px solid #ff8066"
 //                 }}
 //                 styles={{
 //                   root: {
-//                     '&:hover': {
+//                     '&:hoverColor': {
 //                       backgroundColor: '#c34a36',
 //                     },
 //                   },
 //                 }}
+//                 className="custom-hero-btn"
 //               >
 //                 Заказать звонок
 //               </Button>
@@ -127,16 +182,15 @@
 //         </Box>
 
 //         {/* --- МОБИЛЬНАЯ ШАПКА --- */}
-//         <Box hiddenFrom="md" bg="#111" style={{ borderBottom: '1px solid #222' }}>
+//         <Box hiddenFrom="md" bg="#242424" style={{ borderBottom: '1px solid #222' }}>
 //           <Container size="xl" h={65}>
 //             <Group justify="space-between" align="center" h="100%" wrap="nowrap">
               
-//               {/* Логотип мобильный */}
-//               <Text fw={700} size="sm" c="#ff8066" style={{ letterSpacing: '-0.5px' }}>
+//               {/* Новый стилизованный логотип для мобилок */}
+//               <Text style={mobileLogoStyle}>
 //                 Stroy Family
 //               </Text>
  
-//               {/* Телефон и Город */}
 //               <Box ta="center" style={{ flexGrow: 1 }}>
 //                 <Anchor href="tel:+74951234567" c="white" size="sm" fw={500} style={{ display: 'block', textDecoration: 'none' }}>
 //                   +7 (499) 290-17-07
@@ -152,7 +206,6 @@
 //                 </Anchor>
 //               </Box>
 
-//               {/* Бургер */}
 //               <Burger opened={opened} onClick={() => setOpened(true)} color="white" size="sm" />
 //             </Group>
 //           </Container>
@@ -174,21 +227,21 @@
 //       >
 //         <Box style={{ padding: '0 20px', flexGrow: 1 }}>
           
-//           {/* Верхняя часть меню */}
 //           {mobileMenuItems.map((item) => (
 //             <Group
 //               key={item}
 //               justify="space-between"
 //               py="md"
-//               style={{ borderBottom: '1px solid #333', cursor: 'not-allowed' }}
+//               style={{ borderBottom: '1px solid #333', cursor: 'not-allowed', transition: 'color 0.2s' }}
 //               onClick={handleDisabledClick as any}
+//               onMouseEnter={(e) => handleMouseEnter(e)}
+//               onMouseLeave={(e) => handleMouseLeave(e, '#ffffff')}
 //             >
 //               <Text c="white" size="lg" fw={500}>{item}</Text>
 //               <IconArrowRight size={16} color="#888" />
 //             </Group>
 //           ))}
 
-//           {/* Нижняя часть меню */}
 //           <Box mt="xl">
 //             {mobileFooterLinks.map((item) => (
 //               <Text
@@ -196,24 +249,25 @@
 //                 c="white"
 //                 size="md"
 //                 py="xs"
-//                 style={{ cursor: 'not-allowed' }}
+//                 style={{ cursor: 'not-allowed', transition: 'color 0.2s' }}
 //                 onClick={handleDisabledClick as any}
+//                 onMouseEnter={(e) => handleMouseEnter(e)}
+//                 onMouseLeave={(e) => handleMouseLeave(e, '#ffffff')}
 //               >
 //                 {item}
 //               </Text>
 //             ))}
 //           </Box>
 
-//           {/* Почта */}
 //           <Box mt="lg" pb="xl">
 //             <Anchor 
 //               href="#" 
 //               onClick={handleDisabledClick} 
-//               c="#ff8066" // Заменил цвет почты на акцентный
+//               c="#ff8066" 
 //               size="md" 
-//               style={{ textDecoration: 'underline' }}
-//               onMouseEnter={(e) => e.currentTarget.style.color = '#c34a36'}
-//               onMouseLeave={(e) => e.currentTarget.style.color = '#ff8066'}
+//               style={{ textDecoration: 'underline', transition: 'color 0.2s' }}
+//               onMouseEnter={(e) => handleMouseEnter(e)}
+//               onMouseLeave={(e) => handleMouseLeave(e, '#ff8066')}
 //             >
 //               info@stroy-family.ru
 //             </Anchor>
@@ -295,7 +349,7 @@ export function Header() {
 
   const mobileLogoStyle = {
     ...logoStyle,
-    fontSize: '1rem', // Чуть меньше для мобилок
+    fontSize: '1rem',
     color: '#fff',
     border: '2px solid #fff',
     padding: '2px 8px',
@@ -304,6 +358,27 @@ export function Header() {
 
   return (
     <>
+      {/* Внедряем CSS для анимации подчеркивания */}
+      <style>{`
+        .animated-underline {
+          position: relative;
+          text-decoration: none !important;
+        }
+        .animated-underline::after {
+          content: '';
+          position: absolute;
+          width: 0;
+          height: 2px;
+          bottom: -4px;
+          left: 0;
+          background-color: #c34a36; /* Цвет подчеркивания (темно-оранжевый) */
+          transition: width 0.3s ease-in-out;
+        }
+        .animated-underline:hover::after {
+          width: 100%;
+        }
+      `}</style>
+
       <div style={{ position: 'sticky', top: 0, zIndex: 100, backgroundColor: '#fff' }}>
         {/* --- ВЕРХНЯЯ ПАНЕЛЬ (ДЕСКТОП) --- */}
         <Box bg="#1f2022" py={6} visibleFrom="sm">
@@ -360,7 +435,6 @@ export function Header() {
         <Box visibleFrom="md" style={{ borderBottom: '1px solid #eee' }}>
           <Container size="xl" h={70}>
             <Group justify="space-between" h="100%">
-              {/* Новый стилизованный логотип для десктопа */}
               <Text style={desktopLogoStyle}>
                 Stroy Family
               </Text>
@@ -373,6 +447,7 @@ export function Header() {
                     onClick={handleDisabledClick} 
                     c="dimmed" 
                     fw={500} 
+                    className="animated-underline" // <--- Добавлен класс
                     style={{ cursor: 'pointer', transition: 'color 0.2s' }}
                     onMouseEnter={(e) => handleMouseEnter(e)}
                     onMouseLeave={(e) => handleMouseLeave(e, '#868e96')}
@@ -383,19 +458,22 @@ export function Header() {
               </Group>
               
               <Button 
-                radius="xl"
+                variant='outline'
+                radius="md"
+                c="dimmed"
                 style={{ 
-                  backgroundColor: '#ff8066',
-                  color: '#fff',
+                  color: '#000',
                   transition: 'background-color 0.2s ease',
+                  border: "1px solid #ff8066"
                 }}
                 styles={{
                   root: {
-                    '&:hover': {
+                    '&:hoverColor': {
                       backgroundColor: '#c34a36',
                     },
                   },
                 }}
+                className="custom-hero-btn"
               >
                 Заказать звонок
               </Button>
@@ -408,7 +486,6 @@ export function Header() {
           <Container size="xl" h={65}>
             <Group justify="space-between" align="center" h="100%" wrap="nowrap">
               
-              {/* Новый стилизованный логотип для мобилок */}
               <Text style={mobileLogoStyle}>
                 Stroy Family
               </Text>
