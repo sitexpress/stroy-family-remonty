@@ -16,6 +16,7 @@
 import { MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
 import './index.css'
+import '@gfazioli/mantine-scene/styles.css'
 import { theme } from './theme';
 import { FeaturesSection } from './components/FeaturesSection/FeaturesSection';
 import { PortfolioSection } from './components/PortfolioSection/PortfolioSection';

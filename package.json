@@ -24,6 +24,7 @@
     "check:fix": "vp check --fix"
   },
   "dependencies": {
+    "@gfazioli/mantine-scene": "^2.2.23",
     "@mantine/carousel": "^9.8.3",
     "@mantine/core": "^9.8.3",
     "@mantine/form": "^9.8.3",

@@ -783,6 +783,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@gfazioli/mantine-scene@npm:^2.2.23":
+  version: 2.2.23
+  resolution: "@gfazioli/mantine-scene@npm:2.2.23"
+  dependencies:
+    cobe: "npm:^2.1.0"
+  peerDependencies:
+    "@mantine/core": ">=9.0.0"
+    "@mantine/hooks": ">=9.0.0"
+    react: ^18.x || ^19.x
+    react-dom: ^18.x || ^19.x
+  checksum: 10c0/071287d433b8ce6baee825eedb0a15cc6d92212a10d43a0c167b84ac2ec3cdf2476a3cdfd87816248f7229cdd7736fb0431b6e0a79f8bb438bf545bec769a64b
+  languageName: node
+  linkType: hard
+
 "@isaacs/cliui@npm:^8.0.2":
   version: 8.0.2
   resolution: "@isaacs/cliui@npm:8.0.2"
@@ -3154,6 +3168,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cobe@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "cobe@npm:2.1.0"
+  checksum: 10c0/61dc8675db7628b3f4a8f32facac4c71172b0795d8735c7ea5a0690f2c59afa3b669b80ccba6d757baff10c8823851f5c6967a139f3daefc4bd2aa3459c10170
+  languageName: node
+  linkType: hard
+
 "color-convert@npm:^1.9.0":
   version: 1.9.3
   resolution: "color-convert@npm:1.9.3"
@@ -4453,6 +4474,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "mantine-vite-template@workspace:."
   dependencies:
+    "@gfazioli/mantine-scene": "npm:^2.2.23"
     "@mantine/carousel": "npm:^9.8.3"
     "@mantine/core": "npm:^9.8.3"
     "@mantine/form": "npm:^9.8.3"
