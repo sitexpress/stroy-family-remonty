@@ -1,4 +1,4 @@
-import { Container, Group, Anchor, Text, Divider } from '@mantine/core';
+import { Container, Group, Anchor, Text, Divider, rem } from '@mantine/core';
 
 export function Footer() {
   const handleDisabledClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -33,7 +33,14 @@ export function Footer() {
         <Group justify="space-between" mb="xl">
           
           {/* Белый стилизованный логотип */}
-          <Text style={logoStyle}>
+          <Text
+            c="white"
+            style={{
+              fontFamily: "'Nautilus', cursive",
+              fontSize: rem(24),
+              lineHeight: 1,
+            }}
+          >
             Stroy Family
           </Text>
 

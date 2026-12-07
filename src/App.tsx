@@ -28,6 +28,7 @@ import { DiscountBanner } from './components/DiscountBanner/DiscountBanner';
 import { VideoSection } from './components/VideoSection/VideoSection';
 import HeroSection from './components/HeroSection/HeroSection';
 import Header from './components/Header/Header';
+import { BrandsSection } from './components/BrandsSection/BrandsSection';
 
 export default function App() {
   return (
@@ -37,10 +38,11 @@ export default function App() {
       <main>
         <HeroSection />
         <VideoSection/>
-        <FeaturesSection />
+        <BrandsSection/>
+        {/* <FeaturesSection />
         <PortfolioSection />
         <CalculatorSection/>
-        <ReviewsSection />
+        <ReviewsSection /> */}
       </main>
       <Footer />
        {/* <CookieBanner /> */}

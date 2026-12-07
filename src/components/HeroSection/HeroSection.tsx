@@ -10,13 +10,16 @@ import {
   ThemeIcon,
   Box,
   rem,
+  Button,
+  Flex,
 } from '@mantine/core'
 import { Scene } from '@gfazioli/mantine-scene'
+import { IconArrowRight } from '@tabler/icons-react'
 
 const HeroSection = () => {
   return (
     <Box
-      pt={40}
+      pt={{ base: 100, md: 10 }}
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -46,6 +49,7 @@ const HeroSection = () => {
         }}
       >
         <Scene>
+          {/* Ускорили вращение: было 50, стало 15 */}
           <Scene.Gradient
             type="radial"
             from="#fff"
@@ -53,21 +57,26 @@ const HeroSection = () => {
             to="transparent"
             animate
             animationType="rotate"
-            duration={50}
+            duration={15} 
           />
+          {/* Свечение теперь двигается быстрее (animationDuration) и имеет больший размер */}
           <Scene.Glow
             color="#ff8066"
-            size={500}
-            blur={10}
-            opacity={0.5}
+            size={650} // Увеличили размер для большего размаха
+            blur={20}  // Чуть больше размытия
+            opacity={0.6} // Немного ярче
             top="30%"
             left="40%"
             animate
-            animationType="float"
+            animationType="pulse"
           />
-          <Scene.Noise opacity={0.03} />
+          {/* <Scene.Noise opacity={0.8} /> */}
+          {/* <Scene.DotGrid color="gray" opacity={0.3} spacing={24} /> */}
+          {/* <Scene.StarField count={{ base: 50, md: 100 }} twinkle /> */}
         </Scene>
       </Box>
+
+      
 
       {/* Основной контент */}
       <Box
@@ -85,12 +94,7 @@ const HeroSection = () => {
           <SimpleGrid cols={{ base: 1, lg: 2 }} spacing={{ base: 'xl', lg: 64 }}>
             {/* ЛЕВАЯ ЧАСТЬ — ТЕКСТ */}
             <Stack gap="lg" maw={rem(560)} justify="center">
-              <Text
-                fz="sm"
-                tt="uppercase"
-                style={{ letterSpacing: '0.2em' }}
-                c="#242424"
-              >
+              <Text fz="sm" tt="uppercase" style={{ letterSpacing: '0.2em' }} c="#242424">
                 Премиальный ремонт и отделка
               </Text>
 
@@ -109,27 +113,109 @@ const HeroSection = () => {
                 гарантией и точно в срок.
               </Text>
 
+              {/* ===== БЛОК С КНОПКАМИ ===== */}
+              <Group mt="md" gap="md" wrap="wrap" visibleFrom="md">
+                {/* Основная кнопка со встроенной круглой стрелкой */}
+                <Button
+                  radius="xl"
+                  size="lg"
+                  styles={{
+                    root: {
+                      backgroundColor: '#242424', // Темный оливково-коричневый из скрина
+                      color: '#fff',
+                      fontWeight: 500,
+                      fontSize: rem(14),
+                      paddingLeft: rem(28),
+                      paddingRight: rem(56), // Место под круг со стрелкой
+                      height: rem(52),
+                      position: 'relative',
+                      transition: 'background-color 200ms ease',
+                      '&:hover': {
+                        backgroundColor: '#2A281E',
+                      },
+                    },
+                  }}
+                >
+                  Рассчитать стоимость
+                  {/* Круглая стрелка */}
+                  <Box
+                    style={{
+                      position: 'absolute',
+                      right: rem(6),
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: rem(40),
+                      height: rem(40),
+                      borderRadius: '50%',
+                      backgroundColor: '#fff',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <IconArrowRight size={18} color="#3B382B" stroke={2} />
+                  </Box>
+                </Button>
+
+                {/* Вторичная кнопка */}
+                <Button
+                  radius="xl"
+                  size="lg"
+                  variant="outline"
+                  styles={{
+                    root: {
+                      backgroundColor: 'transparent',
+                      color: '#3B382B',
+                      border: '1px solid rgba(59, 56, 43, 0.2)',
+                      fontWeight: 500,
+                      fontSize: rem(14),
+                      paddingInline: rem(28),
+                      height: rem(52),
+                      transition: 'all 200ms ease',
+                      '&:hover': {
+                        backgroundColor: 'rgba(59, 56, 43, 0.05)',
+                        borderColor: 'rgba(59, 56, 43, 0.4)',
+                      },
+                    },
+                  }}
+                >
+                  Смотреть проекты
+                </Button>
+              </Group>
+
               {/* Бейджи преимуществ */}
-              <Group gap="lg" mt="sm" wrap="wrap">
+              <Group gap="lg" mt="sm" wrap="wrap" visibleFrom="md">
                 <Group gap="xs" align="center">
                   <ThemeIcon radius="xl" variant="light" color="gray">
-                    <Text fz="sm" fw={700}>10</Text>
+                    <Text fz="sm" fw={700}>
+                      10
+                    </Text>
                   </ThemeIcon>
-                  <Text fz="sm" c="#242424">Опыт более 10 лет</Text>
+                  <Text fz="sm" c="#242424">
+                    Опыт более 10 лет
+                  </Text>
                 </Group>
 
                 <Group gap="xs" align="center">
                   <ThemeIcon radius="xl" variant="light" color="gray">
-                    <Text fz="sm" fw={700}>₽</Text>
+                    <Text fz="sm" fw={700}>
+                      ₽
+                    </Text>
                   </ThemeIcon>
-                  <Text fz="sm" c="#242424">Фиксированная смета</Text>
+                  <Text fz="sm" c="#242424">
+                    Фиксированная смета
+                  </Text>
                 </Group>
 
                 <Group gap="xs" align="center">
                   <ThemeIcon radius="xl" variant="light" color="gray">
-                    <Text fz="sm" fw={700}>✓</Text>
+                    <Text fz="sm" fw={700}>
+                      ✓
+                    </Text>
                   </ThemeIcon>
-                  <Text fz="sm" c="#242424">Гарантия 2 года</Text>
+                  <Text fz="sm" c="#242424">
+                    Гарантия 2 года
+                  </Text>
                 </Group>
               </Group>
             </Stack>
@@ -148,7 +234,7 @@ const HeroSection = () => {
               <Box
                 style={{
                   position: 'absolute',
-                  top: rem(-40),
+                  top: rem(-20),
                   right: rem(-20),
                   width: rem(300),
                   height: rem(300),
@@ -201,7 +287,8 @@ const HeroSection = () => {
                   <Paper
                     shadow="lg"
                     radius="lg"
-                    p="lg"
+                    p="xs"
+                    ml="md"
                     withBorder
                     style={{
                       animation: 'float 3s ease-in-out infinite', // Медленное парение
@@ -232,10 +319,11 @@ const HeroSection = () => {
                   <Paper
                     shadow="lg"
                     radius="lg"
-                    p="lg"
+                    p="xs"
+                    ml="md"
                     withBorder
                     style={{
-                      animation: 'float 3.5s ease-in-out infinite', // Другая скорость
+                      animation: 'float 3s ease-in-out infinite', // Другая скорость
                       animationDelay: '0.5s', // Сдвиг по фазе, чтобы не двигались синхронно
                       pointerEvents: 'auto',
                     }}
@@ -262,21 +350,116 @@ const HeroSection = () => {
       </Box>
 
       {/* Нижняя полоса (мобильная версия) */}
-      <Box hiddenFrom="lg" px="md" pb="lg" style={{ position: 'relative', zIndex: 1 }}>
-        <SimpleGrid cols={2} spacing="md">
-          <Paper bg="gray.0" radius="md" p="md" withBorder={false}>
-            <Stack gap={4} align="center">
-              <Text fz="xl" fw={700}>2 года</Text>
-              <Text fz="xs" c="dimmed">гарантия</Text>
-            </Stack>
-          </Paper>
-          <Paper bg="gray.0" radius="md" p="md" withBorder={false}>
-            <Stack gap={4} align="center">
-              <Text fz="xl" fw={700}>10+ лет</Text>
-              <Text fz="xs" c="dimmed">опыт</Text>
-            </Stack>
-          </Paper>
-        </SimpleGrid>
+      <Box hiddenFrom="md" px="md" pb="lg" style={{ position: 'relative', zIndex: 1 }}>
+        <Flex direction="column">
+          {/* ===== БЛОК С КНОПКАМИ ===== */}
+          <Group mt="md" gap="sm" wrap="wrap" justify="flex">
+            {/* Основная кнопка со встроенной круглой стрелкой */}
+            <Button
+              w="100%"
+              radius="lg"
+              size="md"
+              styles={{
+                root: {
+                  backgroundColor: '#242424', // Темный оливково-коричневый из скрина
+                  color: '#fff',
+                  fontWeight: 500,
+                  fontSize: rem(14),
+                  paddingLeft: rem(28),
+                  paddingRight: rem(56), // Место под круг со стрелкой
+                  height: rem(52),
+                  position: 'relative',
+                  transition: 'background-color 200ms ease',
+                  '&:hover': {
+                    backgroundColor: '#2A281E',
+                  },
+                },
+              }}
+            >
+              Рассчитать стоимость
+              {/* Круглая стрелка */}
+              <Box
+                style={{
+                  position: 'absolute',
+                  right: rem(6),
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  width: rem(36),
+                  height: rem(36),
+                  borderRadius: '50%',
+                  backgroundColor: '#fff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <IconArrowRight size={18} color="#3B382B" stroke={2} />
+              </Box>
+            </Button>
+
+            {/* Вторичная кнопка */}
+            <Button
+              w="100%"
+              radius="lg"
+              size="md"
+              variant="outline"
+              styles={{
+                root: {
+                  backgroundColor: 'transparent',
+                  color: '#3B382B',
+                  border: '1px solid rgba(59, 56, 43, 0.2)',
+                  fontWeight: 500,
+                  fontSize: rem(14),
+                  paddingInline: rem(28),
+                  height: rem(52),
+                  transition: 'all 200ms ease',
+                  '&:hover': {
+                    backgroundColor: 'rgba(59, 56, 43, 0.05)',
+                    borderColor: 'rgba(59, 56, 43, 0.4)',
+                  },
+                },
+              }}
+            >
+              Смотреть проекты
+            </Button>
+          </Group>
+
+          {/* Бейджи преимуществ */}
+          <Group gap="lg" mt="lg" wrap="wrap" justify="flex">
+            <Group gap="xs" align="center">
+              <ThemeIcon radius="xl" variant="light" color="gray">
+                <Text fz="sm" fw={700}>
+                  10
+                </Text>
+              </ThemeIcon>
+              <Text fz="sm" c="#242424">
+                Опыт более 10 лет
+              </Text>
+            </Group>
+
+            <Group gap="xs" align="center">
+              <ThemeIcon radius="xl" variant="light" color="gray">
+                <Text fz="sm" fw={700}>
+                  ₽
+                </Text>
+              </ThemeIcon>
+              <Text fz="sm" c="#242424">
+                Фиксированная смета
+              </Text>
+            </Group>
+
+            <Group gap="xs" align="center">
+              <ThemeIcon radius="xl" variant="light" color="gray">
+                <Text fz="sm" fw={700}>
+                  ✓
+                </Text>
+              </ThemeIcon>
+              <Text fz="sm" c="#242424">
+                Гарантия 2 года
+              </Text>
+            </Group>
+          </Group>
+        </Flex>
       </Box>
     </Box>
   )
