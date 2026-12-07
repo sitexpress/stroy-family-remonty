@@ -54,17 +54,6 @@ export function VideoSection() {
               </Scene>
             </Box>
       {/* Фоновая надпись */}
-      <Box visibleFrom="md">
-        <Text
-          style={{
-            position: 'absolute', top: '40%', left: '-25%', fontSize: '16vh', fontWeight: 900,
-            color: 'rgba(36, 36, 36, 0.03)', zIndex: 0, lineHeight: 1, userSelect: 'none',
-            pointerEvents: 'none', rotate: '90deg', whiteSpace: 'nowrap'
-          }}
-        >
-          StroyFamily
-        </Text>
-      </Box>
 
       <Container size="xl" style={{ position: 'relative', zIndex: 1, maxWidth: rem(1200) }}>
         <Grid align="center">

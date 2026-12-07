@@ -188,7 +188,7 @@ const Header = () => {
           <Text
             c="white"
             style={{
-              fontFamily: "'Nautilus', cursive",
+              fontFamily: 'Nautilus',
               fontSize: rem(24),
               lineHeight: 1,
             }}

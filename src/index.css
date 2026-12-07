@@ -1,12 +1,10 @@
 /* src/index.css или global.css */
 @font-face {
   font-family: 'Nautilus';
-  /* Путь относительно текущего CSS-файла. 
-     Если CSS лежит в src/, то путь будет ./assets/fonts/... */
-  src: url('./assets/fonts/Nautilus.ttf') format('truetype');
+  src: url('/fonts/Nautilus.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
-  font-display: swap; /* Важно: текст будет виден сразу системным шрифтом, пока грузится кастомный */
+  font-display: swap;
 }
 
 
