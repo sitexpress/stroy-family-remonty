@@ -1,11 +1,25 @@
-import { ColorSchemeToggle } from '../components/ColorSchemeToggle/ColorSchemeToggle';
-import { Welcome } from '../components/Welcome/Welcome';
+import { BeforeAfterSection } from '@/components/BeforeAfterSection/BeforeAfterSection';
+import { BrandsSection } from '@/components/BrandsSection/BrandsSection';
+import { Footer } from '@/components/Footer/Footer';
+import Header from '@/components/Header/Header';
+import HeroSection from '@/components/HeroSection/HeroSection';
+import { ProjectsSection } from '@/components/ProjectsSection/ProjectsSection';
+import { VideoSection } from '@/components/VideoSection/VideoSection';
 
 export function HomePage() {
   return (
     <>
-      <Welcome />
-      <ColorSchemeToggle />
+      {/* <DiscountBanner /> */}
+      <Header />
+      <main>
+        <HeroSection />
+        <VideoSection />
+        <BrandsSection />
+        <BeforeAfterSection />
+        <ProjectsSection />
+      </main>
+      <Footer />
+      {/* <CookieBanner /> */}
     </>
   );
 }
