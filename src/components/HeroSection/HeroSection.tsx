@@ -286,6 +286,8 @@ const HeroSection = () => {
                   </Button>
 
                   <Button
+                    component={Link}
+                    to="/calculator-ceiling"
                     radius="xl"
                     size="lg"
                     styles={{
