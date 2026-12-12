@@ -36,10 +36,31 @@ export function ProjectsSection() {
         {/* Заголовок и кнопка */}
         <ScrollReveal delay={0.1}>
           <Group justify="space-between" align="flex-end" mb="xl">
-            <Title order={2} c="#242424" fz={{ base: rem(32), lg: rem(42) }} fw={700}>
-              Проекты
-            </Title>
+            <ScrollReveal delay={0.1}>
+              <Box mb={{ base: 40, md: 60 }} maw={rem(600)}>
+                {/* 1. Надзаголовок с разрядкой */}
+                <Text fz="sm" tt="uppercase" style={{ letterSpacing: '0.2em' }} c="#242424" mb="xs">
+                  Реализованные в жизнь
+                </Text>
 
+                {/* 2. Основной заголовок: очень жирный, без черточек */}
+                <Title
+                  order={2}
+                  fz={{ base: rem(32), lg: rem(42) }}
+                  lh={1.2}
+                  fw={700}
+                  c="#242424"
+                  mb="md"
+                >
+                  Проекты
+                </Title>
+
+                {/* 3. Описание */}
+                <Text fz="lg" lh={1.6} c="#242424">
+                  Решения, проверенные в проектах - от бюджетного до премиального
+                </Text>
+              </Box>
+            </ScrollReveal>
             <Button
               variant="outline"
               radius="xl"

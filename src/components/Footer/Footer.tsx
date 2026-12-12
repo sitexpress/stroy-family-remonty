@@ -1,4 +1,5 @@
-import { Container, Group, Anchor, Text, Divider, rem } from '@mantine/core';
+import { IconBrandTelegram, IconBrandWhatsapp } from '@tabler/icons-react';
+import { Container, Group, Anchor, Text, Divider, rem, SimpleGrid, Box } from '@mantine/core';
 
 export function Footer() {
   const handleDisabledClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -10,57 +11,198 @@ export function Footer() {
     e.currentTarget.style.color = '#c34a36';
   };
   const handleMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
-    e.currentTarget.style.color = '#fff'; // Возврат к белому цвету
+    e.currentTarget.style.color = '#fff';
   };
 
-  // Стили для логотипа (Белый текст, белая обводка, черный фон под ним для контраста)
-  const logoStyle = {
-    fontWeight: 900,
-    fontSize: '1.25rem',
-    letterSpacing: '-0.5px',
-    textTransform: 'uppercase' as const,
-    display: 'inline-block',
+  // Общий стиль для ссылок в колонках
+  const linkStyle = {
     color: '#fff',
-    backgroundColor: '#242424', // Черная плашка
-    border: '2px solid #fff', // Белая обводка
-    padding: '2px 10px',
-    borderRadius: '4px',
+    fontSize: rem(14),
+    cursor: 'not-allowed',
+    transition: 'color 0.2s',
+    display: 'block',
+    marginBottom: rem(12),
+    textDecoration: 'none',
   };
 
   return (
-    <div style={{ backgroundColor: '#242424', paddingTop: '40px', paddingBottom: '40px' }}>
-      <Container size="xl">
-        <Group justify="space-between" mb="xl">
-          
-          {/* Белый стилизованный логотип */}
-          <Text
-            c="white"
-            style={{
-              fontFamily: "'Nautilus', cursive",
-              fontSize: rem(24),
-              lineHeight: 1,
-            }}
-          >
-            Stroy Family
-          </Text>
+    <Box style={{ backgroundColor: '#242424', paddingTop: '60px', paddingBottom: '40px' }}>
+      <Container size="xl" style={{ maxWidth: rem(1200) }}>
+        {/* Верхняя часть: Логотип и Колонки */}
+        <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing="xl" mb="xl">
+          {/* Логотип */}
+          <Box>
+            <Text
+              c="white"
+              style={{
+                fontFamily: "'Nautilus', cursive",
+                fontSize: rem(28),
+                lineHeight: 1,
+                marginBottom: rem(8),
+              }}
+            >
+              Stroy Family
+            </Text>
+            <Text
+              c="rgba(255,255,255,0.6)"
+              size="xs"
+              tt="uppercase"
+              style={{ letterSpacing: '0.1em' }}
+            >
+              Ремонт и отделка
+            </Text>
+          </Box>
 
-          <Group gap="lg">
-            <Anchor 
-              href="#" 
-              onClick={handleDisabledClick} 
-              c="white" // Белый цвет
-              size="sm" 
+          {/* Колонка 1: Навигация */}
+          <Box>
+            <Text
+              c="white"
+              fw={600}
+              mb="md"
+              size="sm"
+              tt="uppercase"
+              style={{ letterSpacing: '0.05em' }}
+            >
+              Навигация
+            </Text>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              О нас
+            </Anchor>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Услуги
+            </Anchor>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Проекты
+            </Anchor>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Как мы работаем
+            </Anchor>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Бюджеты
+            </Anchor>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Контакты
+            </Anchor>
+          </Box>
+
+          {/* Колонка 2: Услуги */}
+          <Box>
+            <Text
+              c="white"
+              fw={600}
+              mb="md"
+              size="sm"
+              tt="uppercase"
+              style={{ letterSpacing: '0.05em' }}
+            >
+              Услуги
+            </Text>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Квартиры под ключ
+            </Anchor>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Дизайн-проект
+            </Anchor>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              style={linkStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Дома и виллы
+            </Anchor>
+          </Box>
+
+          {/* Колонка 3: Юридическая информация */}
+          <Box>
+            <Text c="rgba(255,255,255,0.6)" size="sm" mb="xs">
+              © {new Date().getFullYear()} Stroy Family
+            </Text>
+            <Text c="rgba(255,255,255,0.6)" size="xs" mb="xs">
+              Все права защищены
+            </Text>
+            <Text c="rgba(255,255,255,0.6)" size="xs" mb="xs">
+              ОГРНИП 318237500069494
+            </Text>
+            <Text c="rgba(255,255,255,0.6)" size="xs" mb="xs">
+              ИНН 524900029091
+            </Text>
+            <Text c="rgba(255,255,255,0.6)" size="xs" mt="md">
+              Адрес: г. Сочи, Курортный проспект д.108/6
+            </Text>
+          </Box>
+        </SimpleGrid>
+
+        {/* Нижняя часть: Договор и политика */}
+        <Divider mb="lg" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }} />
+
+        <Group justify="space-between" align="center">
+          <Group gap="md">
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              c="rgba(255,255,255,0.6)"
+              size="xs"
               style={{ cursor: 'not-allowed', transition: 'color 0.2s' }}
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
               Политика конфиденциальности
             </Anchor>
-            <Anchor 
-              href="#" 
-              onClick={handleDisabledClick} 
-              c="white" // Белый цвет
-              size="sm" 
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              c="rgba(255,255,255,0.6)"
+              size="xs"
               style={{ cursor: 'not-allowed', transition: 'color 0.2s' }}
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
@@ -68,16 +210,32 @@ export function Footer() {
               Договор оферты
             </Anchor>
           </Group>
-        </Group>
 
-        {/* Белая разделительная полоса */}
-        <Divider mb="xl" style={{ borderColor: '#fff', opacity: 0.3 }} />
-        
-        {/* Белый текст копирайта */}
-        <Text c="white" size="sm" ta="center">
-          © {new Date().getFullYear()} Stroy Family. Дизайнерский ремонт квартир под ключ.
-        </Text>
+          {/* Соцсети (опционально) */}
+          <Group gap="sm">
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              c="rgba(255,255,255,0.6)"
+              style={{ transition: 'color 0.2s' }}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              <IconBrandTelegram size={20} />
+            </Anchor>
+            <Anchor
+              href="#"
+              onClick={handleDisabledClick}
+              c="rgba(255,255,255,0.6)"
+              style={{ transition: 'color 0.2s' }}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              <IconBrandWhatsapp size={20} />
+            </Anchor>
+          </Group>
+        </Group>
       </Container>
-    </div>
+    </Box>
   );
 }

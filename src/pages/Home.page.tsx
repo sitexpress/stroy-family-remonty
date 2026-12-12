@@ -1,5 +1,6 @@
 import { BeforeAfterSection } from '@/components/BeforeAfterSection/BeforeAfterSection';
 import { BrandsSection } from '@/components/BrandsSection/BrandsSection';
+import { ContactFormSection } from '@/components/ContactFormSection/ContactFormSection';
 import { Footer } from '@/components/Footer/Footer';
 import Header from '@/components/Header/Header';
 import HeroSection from '@/components/HeroSection/HeroSection';
@@ -17,6 +18,7 @@ export function HomePage() {
         <BrandsSection />
         <BeforeAfterSection />
         <ProjectsSection />
+        <ContactFormSection />
       </main>
       <Footer />
       {/* <CookieBanner /> */}
