@@ -354,7 +354,7 @@ export function CalculatorPage() {
 
   return (
     <Box
-      py={{ base: 20, md: 40 }}
+      py={{ base: 120, md: 120 }}
       style={{
         background: 'linear-gradient(135deg, #f8f9fa 0%, #e3d8d8 100%)',
         minHeight: '100vh',
