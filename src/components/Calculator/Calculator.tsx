@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Scene } from '@gfazioli/mantine-scene';
 import { IconArrowLeft, IconArrowRight, IconCheck, IconPhone } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
@@ -61,6 +61,13 @@ export function CalculatorPage() {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState<Record<number, any>>({});
   const [area, setArea] = useState<number>(80);
+
+  // --- ДОБАВЛЯЕМ ЭТОТ БЛОК ---
+  useEffect(() => {
+    // Принудительно скроллим в самый верх при загрузке страницы
+    window.scrollTo(0, 0);
+  }, []);
+  // ---------------------------
 
   const handleSelect = (stepId: number, value: string) => {
     setFormData((prev) => ({ ...prev, [stepId]: value }));

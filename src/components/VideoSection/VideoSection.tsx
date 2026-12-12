@@ -1,40 +1,5 @@
-import { Scene } from '@gfazioli/mantine-scene';
-import { IconMapPin } from '@tabler/icons-react';
-import {
-  Container,
-  Grid,
-  Title,
-  Text,
-  Button,
-  Box,
-  Image,
-  ThemeIcon,
-  Paper,
-  Group,
-  rem,
-} from '@mantine/core';
+import { Box, Button, Container, Grid, rem, Text, Title } from '@mantine/core';
 import { ScrollReveal } from '../ScrollRevealProps/ScrollRevealProps'; // <--- Импорт ScrollReveal
-
-const locationPins = [
-  { top: '20%', left: '30%' },
-  { top: '25%', left: '60%' },
-  { top: '15%', left: '45%' },
-  { top: '40%', left: '20%' },
-  { top: '45%', left: '70%' },
-  { top: '35%', left: '50%' },
-  { top: '60%', left: '35%' },
-  { top: '65%', left: '65%' },
-  { top: '55%', left: '15%' },
-  { top: '75%', left: '45%' },
-  { top: '80%', left: '25%' },
-  { top: '70%', left: '80%' },
-  { top: '30%', left: '85%' },
-  { top: '50%', left: '40%' },
-  { top: '85%', left: '60%' },
-  { top: '10%', left: '75%' },
-  { top: '60%', left: '90%' },
-  { top: '45%', left: '5%' },
-];
 
 export function VideoSection() {
   return (
@@ -53,7 +18,7 @@ export function VideoSection() {
           {/* ЛЕВАЯ КОЛОНКА — ТЕКСТ + ВИДЕО */}
           <Grid.Col span={{ base: 12, md: 6 }} order={{ base: 1, md: 1 }}>
             <Box style={{ display: 'flex', flexDirection: 'column', gap: rem(24) }}>
-              {/* Текст над видео с задержкой 0.1 */}
+              {/* Текст над видео */}
               <ScrollReveal delay={0.1}>
                 <Box>
                   <Text
@@ -82,7 +47,7 @@ export function VideoSection() {
                 </Box>
               </ScrollReveal>
 
-              {/* Блок с видео с задержкой 0.2 */}
+              {/* Блок с видео */}
               <ScrollReveal delay={0.2}>
                 <Box style={{ position: 'relative', width: '100%', maxWidth: 400 }}>
                   <div
@@ -113,7 +78,7 @@ export function VideoSection() {
                 </Box>
               </ScrollReveal>
 
-              {/* Кнопка под видео с задержкой 0.3 */}
+              {/* Кнопка под видео */}
               <ScrollReveal delay={0.3}>
                 <Box>
                   <Button
@@ -177,25 +142,40 @@ export function VideoSection() {
           <Grid.Col
             span={{ base: 12, md: 6 }}
             order={{ base: 2, md: 2 }}
-            pt={{ base: 80, md: 260 }}
+            pt={{ base: 40, md: 260 }} // Уменьшен отступ для мобильных устройств
           >
-            {/* Карта обернута в ScrollReveal с задержкой 0.2 (появляется вместе с видео) */}
             <ScrollReveal delay={0.2}>
               <Box style={{ position: 'relative', textAlign: 'center', mt: { base: 'xl', md: 0 } }}>
-                <Box style={{ position: 'relative', maxWidth: 450, margin: '0 auto' }}>
-                  <iframe
-                    src="https://yandex.ru/map-widget/v1/?um=constructor%3Abb2d24f17613f855089c98d6f62d05f8dc80528a84c93f87634db02d7e61282a&amp;source=constructor&z=13"
-                    title="Яндекс карты"
+                {/* Обертка ограничивает максимальную ширину и центрирует карту */}
+                <Box
+                  style={{ position: 'relative', width: '100%', maxWidth: 400, margin: '0 auto' }}
+                >
+                  {/* Круглая обертка для iframe. aspectRatio делает её идеально квадратной */}
+                  <Box
                     style={{
-                      borderRadius: '100%',
-                      border: '4px solid #fff',
-                      width: '400px',
-                      height: '400px',
-                      boxShadow: '0 24px 48px -12px rgba(16, 24, 40, 0.18)',
                       position: 'relative',
+                      width: '100%',
+                      aspectRatio: '1 / 1',
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      border: '4px solid #fff',
+                      boxShadow: '0 24px 48px -12px rgba(16, 24, 40, 0.18)',
                       zIndex: 1,
                     }}
-                  />
+                  >
+                    <iframe
+                      src="https://yandex.ru/map-widget/v1/?um=constructor%3Abb2d24f17613f855089c98d6f62d05f8dc80528a84c93f87634db02d7e61282a&amp;source=constructor&z=13"
+                      title="Яндекс карты"
+                      style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        border: 'none',
+                      }}
+                    />
+                  </Box>
 
                   {/* Текст под картой */}
                   <Box ta="center" mt="xl">
@@ -217,7 +197,7 @@ export function VideoSection() {
         </Grid>
       </Container>
 
-      {/* CSS для анимации парения (если его нет в глобальном файле) */}
+      {/* CSS для анимации парения */}
       <style>{`
         @keyframes float {
           0% { transform: translateY(0px); }

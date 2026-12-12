@@ -11,7 +11,7 @@ export function HomePage() {
   return (
     <>
       {/* <DiscountBanner /> */}
-      <Header />
+      {/* <Header /> */}
       <main>
         <HeroSection />
         <VideoSection />
@@ -20,7 +20,7 @@ export function HomePage() {
         <ProjectsSection />
         <ContactFormSection />
       </main>
-      <Footer />
+      {/* <Footer /> */}
       {/* <CookieBanner /> */}
     </>
   );
