@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Box, Button, Container, Grid, rem, Text, Title } from '@mantine/core';
 import { ScrollReveal } from '../ScrollRevealProps/ScrollRevealProps'; // <--- Импорт ScrollReveal
 
@@ -37,6 +38,7 @@ export function VideoSection() {
                     fw={700}
                     c="#242424"
                     mb="md"
+                    style={{ fontFamily: "'Nautilus', cursive" }}
                   >
                     Ремонт, который можно увидеть в деталях
                   </Title>
@@ -82,6 +84,8 @@ export function VideoSection() {
               <ScrollReveal delay={0.3}>
                 <Box>
                   <Button
+                    component={Link}
+                    to="/calculator-remont"
                     radius="xl"
                     size="lg"
                     styles={{

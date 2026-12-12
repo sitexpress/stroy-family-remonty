@@ -63,7 +63,7 @@ const priceRanges: Record<string, [number, number]> = {
   'Все варианты': [2000, 3000], // Усредненная цена
 };
 
-export function CeilingCalculatorPage() {
+export function CeilingCalculator() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState<Record<number, any>>({});
@@ -453,7 +453,17 @@ export function CeilingCalculatorPage() {
             <Text fz="sm" tt="uppercase" style={{ letterSpacing: '0.2em' }} c="#242424" mb="xs">
               Оценка стоимости
             </Text>
-            <Title order={2} c="#242424" fz={{ base: rem(32), md: rem(42) }} fw={700} lh={1.2}>
+            <Title
+              order={2}
+              c="#242424"
+              fz={{ base: rem(32), md: rem(42) }}
+              fw={700}
+              lh={1.2}
+              style={{
+                wordBreak: 'break-word',
+                fontFamily: "'Nautilus', cursive",
+              }}
+            >
               Рассчитайте бюджет натяжных потолков
             </Title>
             <Text c="#242424" maw={600} mx="auto" mt="md" fz="lg" lh={1.6}>

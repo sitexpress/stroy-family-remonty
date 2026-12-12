@@ -126,7 +126,14 @@ export function ContactFormSection() {
             <Flex direction="column" gap="xl">
               {/* Заголовок */}
               <Box>
-                <Title order={2} c="#242424" fz={{ base: rem(32), lg: rem(42) }} fw={700} mb="xs">
+                <Title
+                  order={2}
+                  c="#242424"
+                  fz={{ base: rem(32), lg: rem(42) }}
+                  fw={700}
+                  mb="xs"
+                  style={{ fontFamily: "'Nautilus', cursive" }}
+                >
                   Стоимость ремонта
                 </Title>
                 <Text c="dimmed" size="md">

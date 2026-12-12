@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Container, Title, Text, Button, Box, Group, rem, SimpleGrid, Paper } from '@mantine/core';
 import { ScrollReveal } from '../ScrollRevealProps/ScrollRevealProps';
 
@@ -51,6 +52,7 @@ export function ProjectsSection() {
                   fw={700}
                   c="#242424"
                   mb="md"
+                  style={{ fontFamily: "'Nautilus', cursive" }}
                 >
                   Проекты
                 </Title>
@@ -62,6 +64,8 @@ export function ProjectsSection() {
               </Box>
             </ScrollReveal>
             <Button
+              component={Link}
+              to="/portfolio"
               variant="outline"
               radius="xl"
               size="md"

@@ -97,6 +97,7 @@ export function BrandsSection() {
               fw={700}
               c="#242424"
               mb="md"
+              style={{ fontFamily: "'Nautilus', cursive" }}
             >
               Работаем с брендами
             </Title>

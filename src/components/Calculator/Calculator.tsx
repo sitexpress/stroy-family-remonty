@@ -56,7 +56,7 @@ const priceRanges: Record<string, [number, number]> = {
   'Премиум (60-80 тыс. ₽/м²)': [60000, 80000],
 };
 
-export function CalculatorPage() {
+export function Calculator() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState<Record<number, any>>({});
@@ -408,7 +408,16 @@ export function CalculatorPage() {
             <Text fz="sm" tt="uppercase" style={{ letterSpacing: '0.2em' }} c="#242424" mb="xs">
               Оценка стоимости
             </Text>
-            <Title order={2} c="#242424" fz={{ base: rem(32), md: rem(42) }} fw={700} lh={1.2}>
+            <Title
+              order={2}
+              c="#242424"
+              fz={{ base: rem(32), md: rem(42) }}
+              fw={700}
+              lh={1.2}
+              style={{
+                fontFamily: "'Nautilus', cursive",
+              }}
+            >
               Рассчитайте бюджет ремонта
             </Title>
             <Text c="#242424" maw={600} mx="auto" mt="md" fz="lg" lh={1.6}>

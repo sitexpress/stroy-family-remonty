@@ -135,7 +135,7 @@ const HeroSection = () => {
                           lh={1.1}
                           fw={700}
                           c="#242424"
-                          style={{ wordBreak: 'break-word' }}
+                          style={{ wordBreak: 'break-word', fontFamily: "'Nautilus', cursive" }}
                         >
                           Интерьеры, в которых хочется находиться.
                         </Title>
@@ -174,7 +174,11 @@ const HeroSection = () => {
                           lh={1.1}
                           fw={700}
                           c="#242424"
-                          style={{ wordBreak: 'break-word' }}
+                          // style={{ wordBreak: 'break-word' }}
+                          style={{
+                            wordBreak: 'break-word',
+                            fontFamily: "'Nautilus', cursive",
+                          }}
                         >
                           Натяжные потолки, премиум класса.
                         </Title>
@@ -212,7 +216,11 @@ const HeroSection = () => {
                           lh={1.1}
                           fw={700}
                           c="#242424"
-                          style={{ wordBreak: 'break-word' }}
+                          // style={{ wordBreak: 'break-word' }}
+                          style={{
+                            wordBreak: 'break-word',
+                            fontFamily: "'Nautilus', cursive",
+                          }}
                         >
                           Пространства для Вашего бизнеса.
                         </Title>
@@ -561,6 +569,8 @@ const HeroSection = () => {
               </Button>
 
               <Button
+                component={Link}
+                to="/calculator-ceiling"
                 w="100%"
                 radius="lg"
                 size="md"
