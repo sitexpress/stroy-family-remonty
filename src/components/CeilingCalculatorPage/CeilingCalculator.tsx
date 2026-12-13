@@ -479,7 +479,7 @@ export function CeilingCalculator() {
             radius="xl"
             style={{
               background:
-                'linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(250, 245, 245, 0.9) 100%)',
+                'linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(250, 245, 245, 0.9) 100%)',
               backdropFilter: 'blur(1px)',
               WebkitBackdropFilter: 'blur(16px)',
               border: '1px solid rgba(255, 255, 255, 0.5)',
